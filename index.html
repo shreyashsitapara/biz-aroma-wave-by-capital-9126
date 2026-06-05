@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aroma Wave by Capital - Premier Cafe in Gandhidham</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #2c1a0e;
+    --accent: #c8832a;
+    --gold: #e8a735;
+    --cream: #fdf6ec;
+    --dark: #1a0f06;
+    --text: #3d2b1a;
+    --light-text: #7a5c3e;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(44, 26, 14, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--white);
+    font-weight: 300;
+    font-size: 0.9rem;
+    display: block;
+    letter-spacing: 3px;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(44, 26, 14, 0.98);
+    z-index: 999;
+    padding: 2rem;
+    flex-direction: column;
+    gap: 1.5rem;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+    transform: translateY(0);
+  }
+
+  .mobile-menu a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(200,131,42,0.2);
+    transition: color 0.3s;
+  }
+
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAFYBWjbPXWR7NRNGKnKj8420pR9MNFy5ufXPPvCKWCHbHNA2kULCqFQBN399-fuMM8On4i4mopg3t9rviuTRKlB6eqfMiu0XMw_gEDGBHLqkkeaVnTHka5_-5NKxIQSmNqAxAytmlJ42t4=w1920-h1080-k-no');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.1);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(26,15,6,0.85) 0%, rgba(44,26,14,0.65) 50%, rgba(200,131,42,0.2) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    opacity: 0;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  .hero-title .accent { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    opacity: 0;
+  }
+
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+  }
+
+  .stars { color: var(--gold); font-size: 1.3rem; }
+  .rating-text { color: var(--cream); font-size: 0.95rem; font-weight: 700; }
+
+  .hero-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--white);
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(200,131,42,0.4);
+    opacity: 0;
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(200,131,42,0.6);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+  }
+
+  .scroll-indicator span {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 30px;
+    height: 30px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--accent), var(--gold));
+    border-radius: 3px;
+    margin-bottom: 1.5rem;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-image-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(44,26,14,0.2);
+  }
+
+  .about-image-wrapper img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .about-image-wrapper:hover img { transform: scale(1.05); }
+
+  .about-image-badge {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(200,131,42,0.4);
+  }
+
+  .about-image-badge .big { font-size: 2rem; font-weight: 900; font-family: 'Playfair Display', serif; }
+  .about-image-badge .small { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+
+  .about-text p {
+    color: var(--light-text);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .feature-icon { font-size: 1.5rem; }
+  .feature-label { font-weight: 700; font-size: 0.85rem; color: var(--primary); }
+
+  /* SERVICES */
+  #services {
+    background: var(--cream);
+  }
+
+  .services-container { max-width: 1200px; margin: 0 auto; }
+
+  .services-header { text-align: center; margin-bottom: 4rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(44,26,14,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(44,26,14,0.2);
+  }
+
+  .service-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .service-card:hover .service-image { transform: scale(1.05); }
+
+  .service-card-body {
+    padding: 1.5rem;
+  }
+
+  .service-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card p {
+    color: var(--light-text);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    background: rgba(200,131,42,0.12);
+    color: var(--accent);
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* REVIEWS */
+  #reviews {
+    background: var(--primary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #reviews::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 400px;
+    color: rgba(255,255,255,0.03);
+    top: -80px;
+    left: -20px;
+    line-height: 1;
+  }
+
+  .reviews-container { max-width: 1200px; margin: 0 auto; }
+
+  .reviews-header { text-align: center; margin-bottom: 4rem; }
+  .reviews-header .section-title { color: var(--white); }
+  .reviews-header .section-label { color: var(--gold); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(232,167,53,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .review-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--gold);
+    transform: translateY(-5px);
+  }
+
+  .review-stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 1rem; }
+
+  .review-text {
+    color: rgba(255,255,255,0.85);
+    font-size: 1rem;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--white);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .review-name { color: var(--white); font-weight: 700; font-size: 0.95rem; }
+  .review-date { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+  .overall-rating {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .rating-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .rating-label { color: rgba(255,255,255,0.6); margin-top: 0.5rem; letter-spacing: 2px; font-size: 0.85rem; }
+
+  /* CONTACT & HOURS */
+  #contact {
+    background: var(--white);
+  }
+
+  .contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .contact-info h2 { margin-bottom: 2rem; }
+
+  .hours-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(200,131,42,0.1);
+  }
+
+  .hours-day { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+  .hours-time { color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 12px;
+    transition: all 0.3s;
+  }
+
+  .contact-item:hover { transform: translateX(5px); }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label { font-size: 0.75rem; color: var(--light-text); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+  .contact-value { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+  .contact-value a { color: var(--primary); text-decoration: none; transition: color 0.3s; }
+  .contact-value a:hover { color: var(--accent); }
+
+  .map-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(44,26,14,0.15);
+    height: 500px;
+  }
+
+  .map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 1.5rem auto;
+    border-radius: 2px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+  }
+
+  /* CALL NOW BUTTON */
+  .call-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--white);
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 8px 30px rgba(200,131,42,0.5);
+    animation: pulse-btn 2s infinite;
+    transition: transform 0.3s;
+  }
+
+  .call-btn:hover { transform: translateY(-3px) scale(1.05); animation: none; }
+
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 8px 30px rgba(200,131,42,0.5); }
+    50% { box-shadow: 0 8px 40px rgba(200,131,42,0.8), 0 0 0 8px rgba(200,131,42,0.1); }
+  }
+
+  .call-icon { font-size: 1.1rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-container { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .contact-container { grid-template-columns: 1fr; }
+    .map-wrapper { height: 350px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .call-btn span { display: none; }
+    .call-btn { padding: 1rem 1.1rem; border-radius: 50%; }
+    .about-image-wrapper img { height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    Aroma Wave
+    <span>by Capital</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Gallery</a>
+  <a href="#reviews" class="mobile-link">Reviews</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge" id="heroBadge">☕ Premier Cafe · Gandhidham</div>
+    <h1 class="hero-title" id="heroTitle">
+      Aroma <span class="accent">Wave</span><br>by Capital
+    </h1>
+    <p class="hero-subtitle" id="heroSubtitle">Where Every Sip Tells a Story</p>
+    <div class="hero-rating" id="heroRating">
+      <div class="stars">★★★★★</div>
+      <div class="rating-text">4.5 / 5 &nbsp;·&nbsp; 101 Reviews</div>
+    </div>
+    <a href="#contact" class="hero-btn" id="heroBtn">Visit Us Today</a>
+  </div>
+  <div class="scroll-indicator" id="scrollIndicator">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-image-wrapper fade-in">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFkr3BLKRkXsxq4J8sc4wRtvVgShF5c6eNMEo1ffV7pF2sOSqFzP6cxmPOBUj8Oly-dDxws4d0hibTfZlKWDoD7gKd7PtFcIVPCC3fPPy6pzkrAtz1qYIBbi0iQ_Ei0SqUJoby1n2iaNtEm=w1920-h1080-k-no" alt="About Aroma Wave" onerror="this.style.display='none'">
+      <div class="about-image-badge">
+        <div class="big">4.5</div>
+        <div class="small">★ Rating</div>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A Premier Cafe Experience</h2>
+      <div class="section-divider"></div>
+      <p>Welcome to Aroma Wave by Capital — a premier cafe nestled in the heart of Adipur, Gandhidham. We're more than just a coffee shop; we're a destination where great coffee, exceptional food, and a vibrant atmosphere come together to create unforgettable moments.</p>
+      <p>From the carefully curated menu to our stunning interior design, every detail at Aroma Wave is crafted to offer you the ultimate cafe experience. Whether you're stopping in for a morning brew or staying late into the night, we're here for you.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">☕</div>
+          <div class="feature-label">Premium Coffee</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🍽️</div>
+          <div class="feature-label">Delicious Food</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✨</div>
+          <div class="feature-label">Amazing Ambience</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🕐</div>
+          <div class="feature-label">Open Till 1 AM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES / GALLERY -->
+<section id="services">
+  <div class="services-container">
+    <div class="services-header fade-in">
+      <span class="section-label">Our Offerings</span>
+      <h2 class="section-title">Crafted With Passion</h2>
+      <div class="section-divider" style="margin: 0 auto 1.5rem;"></div>
+      <p style="color:var(--light-text); max-width:500px; margin:0 auto; line-height:1.8;">Discover our curated selection of beverages, food, and experiences that make Aroma Wave a truly special place.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <img class="service-image" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE0t_Gs69Xtiz0hdwmNqDL5UYT4Vvf8r8V8Fot4bfonp6WNLkprTagWS6hbGTc7LhTZ_BL29R60Pqyj1IaiAUswZ8UaOi9yaBMJ3RRKhnhRYlxBqkIew3N7nmxWHXmpTIY6DH6vSJ0JkAA=w1920-h1080-k-no" alt="Coffee Selection" onerror="this.style.display='none'">
+        <div class="service-card-body">
+          <span class="service-card-icon">☕</span>
+          <h3>Artisan Coffee</h3>
+          <p>From rich espressos to velvety lattes and cold brews, our coffee menu is crafted to satisfy every palate.</p>
+          <span class="service-tag">Signature Blends</span>
+        </div>
+      </div>
+      <div class="service-card fade-in">
+        <img class="service-image" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE16ZFYnsFMfQSexRPlAAMjZSlk6r_FNkdQWCMDRAHMQPwXelN-Zjuv1LMDTP81WXp7GKoByN9V_R2AgUupY1a4woLEgwc7FbJnEN1rJqDn2XzB5fRCJqxGZg2s2HCSuyriItjc3E31bjmb=w1920-h1080-k-no" alt="Food Menu" onerror="this.style.display='none'">
+        <div class="service-card-body">
+          <span class="service-card-icon">🍰</span>
+          <h3>Gourmet Food</h3>
+          <p>Indulge in our carefully prepared meals and snacks, made with fresh ingredients and a whole lot of love.</p>
+          <span class="service-tag">Fresh Daily</span>
+        </div>
+      </div>
+      <div class="service-card fade-in">
+        <img class="service-image" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGmgVIKOmmNtgTwOlQ9f0BQkcQtoHDBUEZyr85EOVlLHoUqEViIpZTp8AO7i8QtzgUgEygG1X9HSsZ-lZzsx0MUBZjFu3sJGzEsRAjJ7GO6052NQU8BWlk0rwnvEtZ92_BxzeLEf0c98Z7m=w1920-h1080-k-no" alt="Ambience" onerror="this.style.display='none'">
+        <div class="service-card-body">
+          <span class="service-card-icon">🌟</span>
+          <h3>Stunning Ambience</h3>
+          <p>Experience our beautifully designed interiors — the perfect backdrop for meetings, dates, or quiet evenings.</p>
+          <span class="service-tag">Best Interior</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-container">
+    <div class="reviews-header fade-in">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What Our Guests Say</h2>
+      <div class="section-divider" style="margin: 0 auto;"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Amazing ambience and good coffee"</p>
+        <div class="review-author">
+          <div class="review-avatar">NC</div>
+          <div>
+            <div class="review-name">Nikhil Chandnani</div>
+            <div class="review-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best service and atmosphere best interior..."</p>
+        <div class="review-author">
+          <div class="review-avatar">NB</div>
+          <div>
+            <div class="review-name">Nitesh Bhut</div>
+            <div class="review-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best service and food also"</p>
+        <div class="review-author">
+          <div class="review-avatar">ZR</div>
+          <div>
+            <div class="review-name">Zala Rajubha</div>
+            <div class="review-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="overall-rating fade-in">
+      <div class="rating-number">4.5</div>
+      <div class="stars" style="color:var(--gold); font-size:1.5rem; margin-top:0.5rem;">★★★★★</div>
+      <div class="rating-label">Based
